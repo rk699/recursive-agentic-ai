@@ -1,0 +1,19 @@
+services:
+  recursive-agent:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_AI_MODEL_CHAT: ollama
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL: llama3.2:latest
+      AGENT_WORKSPACE_ROOT: /app/workspace
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - agent-data:/app/data
+      - agent-workspace:/app/workspace
+
+volumes:
+  agent-data:
+  agent-workspace:
